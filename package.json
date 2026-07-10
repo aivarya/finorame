@@ -1,0 +1,14 @@
+{
+  "name": "jyorah-website",
+  "version": "1.0.0",
+  "description": "Jyorah Finance & Accounts — marketing website",
+  "main": "index.html",
+  "scripts": {
+    "start": "node serve.mjs"
+  },
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "puppeteer-core": "^25.3.0"
+  }
+}

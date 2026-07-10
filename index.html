@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Jyorah | Private Finance Desk in Dubai</title>
+<meta name="description" content="Jyorah — premium accounting, tax and business advisory for ambitious businesses and professionals in the UAE." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="assets/logo-monogram.png" />
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script src="/env-config.js"></script>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <img src="assets/logo-monogram.png" alt="Jyorah monogram" />
+      <span class="nav-logo-text">JYORAH<small>Finance &amp; Accounts</small></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#packages">Packages</a></li>
+      <li><a href="#resources">Resources</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="#" class="btn btn-primary" onclick="event.preventDefault();openModal()">
+        Book a Free Consultation <span class="btn-icon">→</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="hero-video-wrap">
+    <video autoplay muted loop playsinline poster="assets/hero-poster.jpg">
+      <source src="assets/hero.mp4" type="video/mp4" />
+    </video>
+  </div>
+  <div class="hero-grain"></div>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <span class="eyebrow">Accounting &amp; Financial Consulting</span>
+      <h1 class="hero-title">Your private finance<br />desk <em>in Dubai</em></h1>
+      <p class="hero-sub">Premium accounting, tax, and business advisory for ambitious businesses and professionals in the UAE.</p>
+      <div class="hero-ctas">
+        <a href="#" class="btn btn-primary" onclick="event.preventDefault();openModal()">Book a Free Consultation <span class="btn-icon">→</span></a>
+        <a href="#services" class="btn btn-ghost">Explore Services <span class="btn-icon">→</span></a>
+      </div>
+      <div class="hero-trust">
+        <div class="hero-avatars">
+          <span style="background-image:url('https://i.pravatar.cc/80?img=12')"></span>
+          <span style="background-image:url('https://i.pravatar.cc/80?img=32')"></span>
+          <span style="background-image:url('https://i.pravatar.cc/80?img=47')"></span>
+          <span class="plus">+</span>
+        </div>
+        <p>Trusted by entrepreneurs<br />and businesses across UAE</p>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="hero-card-head">
+        <div>
+          <h4>Business Growth Overview</h4>
+          <span>2026 Performance</span>
+        </div>
+        <span class="hero-card-tag">Live</span>
+      </div>
+      <div class="hero-card-metric">
+        <p class="label">Revenue Growth</p>
+        <p class="value">+128%</p>
+        <p class="label">vs Previous Year</p>
+      </div>
+      <span class="hero-card-status">On Track</span>
+      <svg class="hero-chart" viewBox="0 0 320 90" preserveAspectRatio="none">
+        <polyline fill="none" stroke="#d9b976" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+          points="0,78 34,66 68,70 100,50 134,54 168,34 202,38 236,18 270,22 300,6" />
+        <circle cx="300" cy="6" r="5" fill="#e7c481" />
+      </svg>
+      <div class="hero-card-stats">
+        <div><p>Cash Flow</p><strong>+94%</strong></div>
+        <div><p>Profitability</p><strong>+76%</strong></div>
+        <div><p>Compliance</p><strong>100%</strong></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Services</span>
+      <h2>End-to-end financial solutions</h2>
+      <p>Everything your business needs to stay compliant, organized and growing.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal" onclick="openModal('Bookkeeping')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openModal('Bookkeeping')">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2Z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7Z"/></svg>
+        </div>
+        <h3>Bookkeeping</h3>
+        <p>Accurate day-to-day bookkeeping to keep your business on track.</p>
+        <span class="service-arrow">→</span>
+      </div>
+      <div class="service-card reveal" onclick="openModal('Financial Reporting')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openModal('Financial Reporting')">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h8"/></svg>
+        </div>
+        <h3>Financial Reporting</h3>
+        <p>Clear, timely reports that give you real visibility and confidence.</p>
+        <span class="service-arrow">→</span>
+      </div>
+      <div class="service-card reveal" onclick="openModal('VAT &amp; Corporate Tax')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openModal('VAT &amp; Corporate Tax')">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+        </div>
+        <h3>VAT &amp; Corporate Tax</h3>
+        <p>Expert VAT filing and corporate tax compliance, fully aligned with UAE laws.</p>
+        <span class="service-arrow">→</span>
+      </div>
+      <div class="service-card reveal" onclick="openModal('Payroll Support')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openModal('Payroll Support')">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3>Payroll Support</h3>
+        <p>Hassle-free payroll processing, WPS, and employee management.</p>
+        <span class="service-arrow">→</span>
+      </div>
+      <div class="service-card reveal" onclick="openModal('Business Advisory')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openModal('Business Advisory')">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <h3>Business Advisory</h3>
+        <p>Strategic guidance to optimize performance and drive growth.</p>
+        <span class="service-arrow">→</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="about">
+  <div class="container">
+    <div class="why-grid">
+      <div class="why-copy reveal">
+        <span class="eyebrow">Why Jyorah</span>
+        <h2>Clarity. Compliance.<br />Confidence.</h2>
+        <p>We combine deep financial expertise with a personal approach—so you get more than numbers. You get insights, direction, and peace of mind.</p>
+        <a href="#contact">Learn more about us →</a>
+      </div>
+      <div class="why-pillars">
+        <div class="why-pillar reveal">
+          <div class="why-pillar-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+          </div>
+          <h4>UAE Expertise</h4>
+          <p>Local knowledge. Global standards. Always compliant.</p>
+        </div>
+        <div class="why-pillar reveal">
+          <div class="why-pillar-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>
+          </div>
+          <h4>Accurate &amp; Reliable</h4>
+          <p>Precise reporting and proactive support you can rely on.</p>
+        </div>
+        <div class="why-pillar reveal">
+          <div class="why-pillar-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <h4>Personalized Service</h4>
+          <p>A dedicated partner who understands your business.</p>
+        </div>
+        <div class="why-pillar reveal">
+          <div class="why-pillar-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          </div>
+          <h4>Growth Focused</h4>
+          <p>We help you make better decisions and scale with confidence.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="packages">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Support Models</span>
+      <h2>Flexible support for every stage</h2>
+      <p>Choose a plan that fits your business needs.</p>
+    </div>
+    <div class="packages-grid">
+      <div class="package-card reveal" onclick="openModal('Bookkeeping', 'Interested in the Essential plan.')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openModal('Bookkeeping', 'Interested in the Essential plan.')">
+        <div class="package-head">
+          <div>
+            <h3>Essential</h3>
+            <p>Perfect for startups &amp; freelancers</p>
+          </div>
+          <div class="package-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2Z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7Z"/></svg>
+          </div>
+        </div>
+        <ul class="package-features">
+          <li>Bookkeeping</li>
+          <li>VAT Filing</li>
+          <li>Bank Reconciliation</li>
+          <li>Monthly Reports</li>
+        </ul>
+        <div class="package-price">
+          <div><span class="from">From</span><br /><span class="amount">AED 1,250</span> <span class="per">/mo</span></div>
+          <span class="service-arrow">→</span>
+        </div>
+      </div>
+
+      <div class="package-card featured reveal" onclick="openModal('Financial Reporting', 'Interested in the Growth plan.')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openModal('Financial Reporting', 'Interested in the Growth plan.')">
+        <span class="package-badge">Most Popular</span>
+        <div class="package-head">
+          <div>
+            <h3>Growth</h3>
+            <p>For growing businesses</p>
+          </div>
+          <div class="package-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          </div>
+        </div>
+        <ul class="package-features">
+          <li>Everything in Essential</li>
+          <li>Financial Reporting</li>
+          <li>Payroll Support</li>
+          <li>Priority Support</li>
+        </ul>
+        <div class="package-price">
+          <div><span class="from">From</span><br /><span class="amount">AED 2,750</span> <span class="per">/mo</span></div>
+          <span class="service-arrow">→</span>
+        </div>
+      </div>
+
+      <div class="package-card reveal" onclick="openModal('Business Advisory', 'Interested in the Scale plan.')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openModal('Business Advisory', 'Interested in the Scale plan.')">
+        <div class="package-head">
+          <div>
+            <h3>Scale</h3>
+            <p>For established businesses</p>
+          </div>
+          <div class="package-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m2 20 3-10 5 4 2-9 2 9 5-4 3 10Z"/></svg>
+          </div>
+        </div>
+        <ul class="package-features">
+          <li>Everything in Growth</li>
+          <li>Corporate Tax Support</li>
+          <li>Business Advisory</li>
+          <li>Custom Solutions</li>
+        </ul>
+        <div class="package-price">
+          <div><span class="from">From</span><br /><span class="amount">AED 4,850</span> <span class="per">/mo</span></div>
+          <span class="service-arrow">→</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="cta-banner reveal">
+      <div class="cta-left">
+        <h2>Ready to grow with<br /><em>clarity and confidence?</em></h2>
+      </div>
+      <div class="cta-right">
+        <p>Let's simplify your finances and unlock the full potential of your business.</p>
+        <div class="cta-btns">
+          <a href="#" class="btn btn-primary" onclick="event.preventDefault();openModal()">Book a Free Consultation <span class="btn-icon">→</span></a>
+          <a href="https://wa.me/971501004286" target="_blank" rel="noopener" class="btn btn-ghost cta-whatsapp">WhatsApp Us <span class="btn-icon">→</span></a>
+          <span class="cta-pill">✓ No Commitment</span>
+          <span class="cta-pill">🔒 100% Confidential</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="resources">
+  <div class="container">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo">
+          <img src="assets/logo-monogram.png" alt="Jyorah monogram" />
+          <span class="nav-logo-text">JYORAH<small>Finance &amp; Accounts</small></span>
+        </a>
+        <p>Your private finance desk in Dubai — premium accounting, tax and advisory for ambitious businesses and professionals across the UAE.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#packages">Packages</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="#services">Bookkeeping</a></li>
+          <li><a href="#services">VAT &amp; Corporate Tax</a></li>
+          <li><a href="#services">Payroll Support</a></li>
+          <li><a href="#services">Business Advisory</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul class="footer-contact">
+          <li><span class="ico">@</span> <a href="mailto:jyothi@jyorah.com">jyothi@jyorah.com</a></li>
+          <li><span class="ico">T</span> <a href="https://wa.me/971501004286" target="_blank" rel="noopener">+971 50 100 4286</a></li>
+          <li><span class="ico">W</span> jyorah.com</li>
+          <li><span class="ico">L</span> Dubai, UAE</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Jyorah Finance &amp; Accounts. All rights reserved.</span>
+      <span>Jyothi Sreyas — Accounting &amp; Financial Consultant</span>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/971501004286" class="wa-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.001 2C6.478 2 2 6.477 2 12c0 1.887.525 3.65 1.437 5.155L2 22l4.982-1.408A9.94 9.94 0 0 0 12.001 22C17.523 22 22 17.523 22 12S17.523 2 12.001 2zm0 18.2a8.166 8.166 0 0 1-4.168-1.14l-.299-.177-3.037.858.86-3.03-.194-.31A8.15 8.15 0 0 1 3.8 12c0-4.522 3.678-8.2 8.201-8.2 4.522 0 8.2 3.678 8.2 8.2 0 4.523-3.678 8.2-8.2 8.2z"/></svg>
+</a>
+
+<!-- CONSULTATION MODAL -->
+<div id="consultModal" class="modal-overlay">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">✕</button>
+
+    <div class="modal-head">
+      <span class="eyebrow">Get In Touch</span>
+      <h3>Schedule a <em>Consultation</em></h3>
+      <p>Tell us about your needs and we'll get back to you promptly.</p>
+    </div>
+
+    <form id="consultForm" onsubmit="submitConsult(event)" novalidate>
+      <div class="form-row">
+        <label for="cf-name" class="form-label">Full Name</label>
+        <input type="text" id="cf-name" name="fullName" required autocomplete="name" class="form-input" placeholder="Your full name" />
+      </div>
+
+      <div class="form-row">
+        <label for="cf-email" class="form-label">Email Address</label>
+        <input type="email" id="cf-email" name="email" required autocomplete="email" class="form-input" placeholder="your@email.com" />
+      </div>
+
+      <div class="form-row">
+        <label class="form-label">Mobile Number</label>
+        <div class="form-phone-group">
+          <select name="countryCode" id="cf-cc" class="form-select form-cc">
+            <option value="+971">🇦🇪 +971</option>
+            <option value="+966">🇸🇦 +966</option>
+            <option value="+91">🇮🇳 +91</option>
+            <option value="+92">🇵🇰 +92</option>
+            <option value="+44">🇬🇧 +44</option>
+            <option value="+1">🇺🇸 +1</option>
+            <option value="+880">🇧🇩 +880</option>
+            <option value="+63">🇵🇭 +63</option>
+            <option value="+20">🇪🇬 +20</option>
+            <option value="+965">🇰🇼 +965</option>
+            <option value="+974">🇶🇦 +974</option>
+            <option value="+973">🇧🇭 +973</option>
+            <option value="+968">🇴🇲 +968</option>
+            <option value="+962">🇯🇴 +962</option>
+            <option value="+961">🇱🇧 +961</option>
+          </select>
+          <input type="tel" id="cf-phone" name="phone" required autocomplete="tel-national" class="form-input" placeholder="50 000 0000" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label for="cf-service" class="form-label">Service Looking For</label>
+        <select id="cf-service" name="service" required class="form-select" style="width:100%;">
+          <option value="" disabled selected>— Select a service —</option>
+          <option value="Bookkeeping">Bookkeeping</option>
+          <option value="Financial Reporting">Financial Reporting</option>
+          <option value="VAT &amp; Corporate Tax">VAT &amp; Corporate Tax</option>
+          <option value="Payroll Support">Payroll Support</option>
+          <option value="Business Advisory">Business Advisory</option>
+        </select>
+      </div>
+
+      <div class="form-row form-row-last">
+        <label for="cf-msg" class="form-label">Brief Description</label>
+        <textarea id="cf-msg" name="message" rows="3" class="form-input form-textarea" placeholder="Tell us briefly about your business and requirements..."></textarea>
+      </div>
+
+      <button type="submit" id="cf-submit" class="btn btn-primary modal-submit">
+        <span id="cf-btn-text">Submit Request</span>
+        <span id="cf-btn-loading" style="display:none;">Sending…</span>
+      </button>
+    </form>
+
+    <div id="consultSuccess" class="modal-success">
+      <div class="modal-success-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <h3>Request Received</h3>
+      <p>Thank you. We've received your consultation request and will be in touch shortly.</p>
+      <button class="btn btn-ghost" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
