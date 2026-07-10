@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Handover — Jyorah Finance &amp; Accounts</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: #14100d;
+      color: #d8cdb8;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 15px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: #d9b976; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .page { max-width: 900px; margin: 0 auto; padding: 0 32px 80px; }
+
+    /* Cover */
+    .cover {
+      padding: 72px 0 56px;
+      border-bottom: 1px solid rgba(217,185,118,0.25);
+      margin-bottom: 56px;
+    }
+    .cover-eyebrow {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #c9707f;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .cover-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 36px;
+      height: 1px;
+      background: #c9707f;
+    }
+    .cover h1 {
+      font-family: Georgia, serif;
+      font-size: 2.8rem;
+      font-weight: normal;
+      line-height: 1.1;
+      color: #fdf9f2;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+    .cover h1 span { color: #d9b976; }
+    .cover-sub {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.9rem;
+      color: #b8ac95;
+      margin-bottom: 32px;
+    }
+    .cover-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 28px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.78rem;
+      color: #857c6e;
+    }
+    .cover-meta span { color: #b8ac95; }
+
+    /* TOC */
+    .toc {
+      background: #191410;
+      border: 1px solid rgba(217,185,118,0.15);
+      padding: 28px 32px;
+      margin-bottom: 56px;
+    }
+    .toc-title {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #d9b976;
+      margin-bottom: 16px;
+    }
+    .toc ol {
+      padding-left: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 32px;
+    }
+    .toc li { font-family: Arial, Helvetica, sans-serif; font-size: 0.82rem; color: #b8ac95; }
+    .toc a { color: #b8ac95; }
+    .toc a:hover { color: #d9b976; }
+
+    section { margin-bottom: 56px; }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(217,185,118,0.15);
+    }
+    .section-num {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: #d9b976;
+      background: rgba(217,185,118,0.08);
+      border: 1px solid rgba(217,185,118,0.25);
+      padding: 4px 10px;
+      flex-shrink: 0;
+    }
+    h2 { font-family: Georgia, serif; font-size: 1.4rem; font-weight: normal; color: #fdf9f2; letter-spacing: -0.01em; }
+    h3 {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #d9b976;
+      margin: 28px 0 12px;
+    }
+    p { margin-bottom: 14px; font-size: 0.92rem; color: #b8ac95; }
+
+    .table-wrap { overflow-x: auto; margin-bottom: 20px; }
+    table { width: 100%; border-collapse: collapse; font-family: Arial, Helvetica, sans-serif; font-size: 0.82rem; }
+    th {
+      background: rgba(217,185,118,0.08);
+      color: #d9b976;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 10px 14px;
+      text-align: left;
+      border: 1px solid rgba(217,185,118,0.15);
+    }
+    td { padding: 10px 14px; border: 1px solid rgba(217,185,118,0.1); color: #b8ac95; vertical-align: top; }
+    tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+    td code, th code {
+      background: rgba(217,185,118,0.12);
+      color: #d9b976;
+      padding: 1px 6px;
+      font-size: 0.78rem;
+      font-family: 'Courier New', Courier, monospace;
+    }
+
+    pre {
+      background: #100d0a;
+      border: 1px solid rgba(217,185,118,0.15);
+      border-left: 3px solid rgba(147,16,31,0.5);
+      padding: 20px 20px 20px 22px;
+      overflow-x: auto;
+      margin-bottom: 20px;
+    }
+    pre code { font-family: 'Courier New', Courier, monospace; font-size: 0.8rem; line-height: 1.7; color: #cbbf98; }
+    code { font-family: 'Courier New', Courier, monospace; font-size: 0.83em; background: rgba(217,185,118,0.12); color: #d9b976; padding: 1px 5px; }
+
+    .steps { list-style: none; padding: 0; }
+    .steps li { display: flex; gap: 16px; margin-bottom: 12px; font-family: Arial, Helvetica, sans-serif; font-size: 0.88rem; color: #b8ac95; }
+    .steps li::before {
+      content: attr(data-n);
+      flex-shrink: 0;
+      width: 24px; height: 24px;
+      background: rgba(217,185,118,0.12);
+      border: 1px solid rgba(217,185,118,0.3);
+      color: #d9b976;
+      font-size: 0.65rem;
+      font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      margin-top: 1px;
+    }
+
+    .flow {
+      background: #100d0a;
+      border: 1px solid rgba(217,185,118,0.15);
+      padding: 24px 24px 24px 28px;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.8rem;
+      line-height: 1.9;
+      color: #cbbf98;
+      margin-bottom: 20px;
+      white-space: pre;
+      overflow-x: auto;
+    }
+
+    .swatches { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+    .swatch { display: flex; align-items: center; gap: 10px; font-family: Arial, Helvetica, sans-serif; font-size: 0.78rem; color: #b8ac95; }
+    .swatch-box { width: 32px; height: 32px; border: 1px solid rgba(217,185,118,0.25); flex-shrink: 0; }
+
+    .badge {
+      display: inline-block;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border: 1px solid;
+      margin-right: 6px;
+      margin-bottom: 4px;
+    }
+    .badge-gold { color: #d9b976; border-color: rgba(217,185,118,0.4); background: rgba(217,185,118,0.06); }
+    .badge-green { color: #7ebf7e; border-color: rgba(126,191,126,0.4); background: rgba(126,191,126,0.06); }
+    .badge-amber { color: #e8c547; border-color: rgba(232,197,71,0.4); background: rgba(232,197,71,0.06); }
+    .badge-red { color: #c97070; border-color: rgba(201,112,112,0.4); background: rgba(201,112,112,0.06); }
+    .badge-blue { color: #7eb8bf; border-color: rgba(126,184,191,0.4); background: rgba(126,184,191,0.06); }
+    .badge-maroon { color: #e58a97; border-color: rgba(147,16,31,0.5); background: rgba(147,16,31,0.1); }
+
+    .callout {
+      border-left: 3px solid rgba(217,185,118,0.5);
+      background: rgba(217,185,118,0.05);
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.84rem;
+      color: #cbbf98;
+      line-height: 1.65;
+    }
+    .callout-warn { border-left-color: rgba(201,112,112,0.6); background: rgba(201,112,112,0.05); color: #c97070; }
+    .callout-green { border-left-color: rgba(126,191,126,0.6); background: rgba(126,191,126,0.05); color: #7ebf7e; }
+
+    .filetree {
+      background: #100d0a;
+      border: 1px solid rgba(217,185,118,0.12);
+      padding: 20px 24px;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.8rem;
+      line-height: 1.9;
+      color: #b8ac95;
+      margin-bottom: 20px;
+    }
+    .filetree .dir { color: #d9b976; }
+    .filetree .warn { color: #c97070; }
+    .filetree .dim { color: #5f574c; }
+    .filetree .new { color: #7ebf7e; }
+
+    .quick-links { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; margin-bottom: 28px; }
+    .quick-link { background: #191410; border: 1px solid rgba(217,185,118,0.15); padding: 14px 16px; font-family: Arial, Helvetica, sans-serif; }
+    .quick-link-label { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #857c6e; margin-bottom: 4px; }
+    .quick-link a { font-size: 0.8rem; color: #d9b976; }
+
+    .ts-platform { color: #d9b976; font-weight: 700; }
+
+    .divider { height: 1px; background: linear-gradient(90deg, transparent, rgba(217,185,118,0.25), transparent); margin: 48px 0; }
+
+    .doc-footer {
+      border-top: 1px solid rgba(217,185,118,0.15);
+      padding-top: 28px;
+      margin-top: 56px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.72rem;
+      color: #5f574c;
+    }
+
+    @media print {
+      body { background: white; color: #111; }
+      pre, .filetree, .flow { background: #f5f5f5; border-color: #ccc; }
+      pre code, .flow { color: #333; }
+      th { background: #eee; color: #444; }
+      td { color: #333; }
+      h2, .cover h1 { color: #111; }
+      h3, .cover-eyebrow, .section-num, .toc-title { color: #8B6914; }
+      a { color: #8B6914; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ===== COVER ===== -->
+  <div class="cover">
+    <div class="cover-eyebrow">Technical Handover Document</div>
+    <h1>Jyorah <span>Finance &amp; Accounts</span><br>Website Redesign</h1>
+    <div class="cover-sub">jyorah.com — Your private finance desk in Dubai. Premium accounting, tax &amp; advisory for the UAE.</div>
+    <div class="cover-meta">
+      Document date: <span>July 2026</span>
+      &nbsp;·&nbsp;
+      Version: <span>3.0 (redesign)</span>
+      &nbsp;·&nbsp;
+      Repository: <span><a href="https://github.com/aivarya/finorame" target="_blank">github.com/aivarya/finorame</a></span>
+      &nbsp;·&nbsp;
+      Contact: <span><a href="mailto:jyothi@jyorah.com">jyothi@jyorah.com</a></span>
+    </div>
+  </div>
+
+  <!-- ===== TOC ===== -->
+  <div class="toc">
+    <div class="toc-title">Contents</div>
+    <ol>
+      <li><a href="#s1">Project Overview</a></li>
+      <li><a href="#s2">Tech Stack</a></li>
+      <li><a href="#s3">Project Structure</a></li>
+      <li><a href="#s4">Local Development Setup</a></li>
+      <li><a href="#s5">Environment Variables</a></li>
+      <li><a href="#s6">How Credentials Are Loaded</a></li>
+      <li><a href="#s7">Consultation Form &amp; WhatsApp</a></li>
+      <li><a href="#s8">Airtable Integration</a></li>
+      <li><a href="#s9">EmailJS Integration</a></li>
+      <li><a href="#s10">n8n Auto-Reply</a></li>
+      <li><a href="#s11">Brand &amp; Design System</a></li>
+      <li><a href="#s12">Git &amp; Vercel Deployment</a></li>
+      <li><a href="#s13">Known Incidents</a></li>
+      <li><a href="#s14">Troubleshooting Guide</a></li>
+    </ol>
+  </div>
+
+  <!-- ===== 1. OVERVIEW ===== -->
+  <section id="s1">
+    <div class="section-header"><div class="section-num">01</div><h2>Project Overview</h2></div>
+    <p>Jyorah Finance &amp; Accounts is a premium accounting, VAT, bookkeeping, payroll and business advisory firm based in Dubai, UAE, run by Jyothi Sreyas. This document covers the <strong>July 2026 redesign</strong> of <strong>jyorah.com</strong> — a full visual rebuild with a cinematic AI-generated hero video, a maroon/gold/cream identity pulled directly from the brand's logo and business card, and a hardened version of the existing lead-capture backend.</p>
+    <p>The site is a set of <strong>static files</strong> — <code>index.html</code>, <code>styles.css</code>, <code>script.js</code> — with two small serverless functions in <code>/api/</code>: one serves runtime credentials (<code>/api/env-config</code>) and two proxy third-party calls so secrets never reach the browser (<code>/api/airtable</code>, <code>/api/n8n</code>).</p>
+    <p>Lead capture is unchanged in spirit from the previous build: the consultation form writes a lead, sends an internal notification, and triggers a customer-facing AI auto-reply. What changed is <em>where</em> the Airtable write happens — see Section 6.</p>
+    <div class="callout">
+      <strong>This redesign replaced the live site's <code>main</code> branch on 2026-07-10.</strong> The prior codebase (originally "Finora Business Solutions", later rebranded to Jyorah) is fully preserved on the <code>legacy-finora-main</code> branch in the same repository — nothing was lost, only superseded.
+    </div>
+  </section>
+
+  <!-- ===== 2. TECH STACK ===== -->
+  <section id="s2">
+    <div class="section-header"><div class="section-num">02</div><h2>Tech Stack</h2></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Technology</th><th>Version / Source</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td><strong>HTML / CSS / JavaScript</strong></td><td>Vanilla — no build step, no framework</td><td>Site split across <code>index.html</code>, <code>styles.css</code>, <code>script.js</code></td></tr>
+          <tr><td><strong>Google Fonts</strong></td><td>CDN — fonts.googleapis.com</td><td>Playfair Display (500–700 + italic) · Inter (400–700)</td></tr>
+          <tr><td><strong>EmailJS</strong></td><td>v4 — jsDelivr CDN</td><td>Client-side internal notification email on form submit</td></tr>
+          <tr><td><strong>Airtable REST API</strong></td><td>v0 — <code>api.airtable.com</code></td><td>Stores consultation leads — now written <em>server-side only</em> via <code>/api/airtable</code></td></tr>
+          <tr><td><strong>Vercel</strong></td><td>Serverless platform</td><td>Hosting · <code>/api/env-config</code> · <code>/api/airtable</code> · <code>/api/n8n</code></td></tr>
+          <tr><td><strong>n8n</strong></td><td>Self-hosted at <a href="https://n8n.sreyx.com" target="_blank">n8n.sreyx.com</a></td><td>Customer auto-reply — AI-generated, HTML-formatted, sent via SMTP</td></tr>
+          <tr><td><strong>OpenAI GPT-4o-mini</strong></td><td>via n8n AI Agent node</td><td>Generates the personalised reply email content — see Section 13 for a billing incident that broke this</td></tr>
+          <tr><td><strong>Higgsfield / Seedance 2.0</strong></td><td>Generation-time only, not a runtime dependency</td><td>Generated the hero image + hero video during design (see Section 11)</td></tr>
+          <tr><td><strong>Node.js</strong></td><td>≥ 18 recommended</td><td>Local dev server (<code>serve.mjs</code>) — mirrors Vercel's serverless routes locally</td></tr>
+          <tr><td><strong>Puppeteer-core</strong></td><td>^25 — npm</td><td>Automated full-page screenshots for design review only, not used in production</td></tr>
+          <tr><td><strong>Git / GitHub</strong></td><td><a href="https://github.com/aivarya/finorame" target="_blank">github.com/aivarya/finorame</a></td><td>Version control — Vercel auto-deploys on every push to <code>main</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout">
+      <strong>No build step, no bundler, no framework — still.</strong> Splitting the single old <code>index.html</code> into <code>index.html</code> + <code>styles.css</code> + <code>script.js</code> is the only structural change; there's still nothing to compile.
+    </div>
+  </section>
+
+  <!-- ===== 3. PROJECT STRUCTURE ===== -->
+  <section id="s3">
+    <div class="section-header"><div class="section-num">03</div><h2>Project Structure</h2></div>
+    <div class="filetree">
+<span class="dir">Jyorah/</span>
+├── <span class="dir">index.html</span>              Markup — nav, hero, services, packages, modal, footer
+├── <span class="new">styles.css</span>              All styles — brand variables, layout, responsive rules
+├── <span class="new">script.js</span>               Scroll effects, nav spy, reveal-on-scroll, consultation modal + submit logic
+├── serve.mjs               Node HTTP dev server — /env-config.js, /api/airtable, /api/n8n (local only)
+├── screenshot.mjs          Puppeteer screenshot tool (design review only)
+├── package.json            npm manifest — dependency: puppeteer-core
+├── <span class="warn">.env</span>                   ⚠ NEVER COMMIT — real API credentials (gitignored)
+├── .env.example            Safe credential template — committed
+├── .gitignore              Excludes: .env · node_modules/ · temporary screenshots/ · server.log
+├── <span class="new">vercel.json</span>             Rewrites /env-config.js → /api/env-config
+├── <span class="new">api/</span>                    Vercel serverless functions
+│   ├── <span class="new">env-config.js</span>       Serves window._JYORAH — EmailJS public key ONLY
+│   ├── <span class="new">airtable.js</span>         Server-side Airtable write — token never reaches the browser
+│   └── <span class="new">n8n.js</span>               Proxies form payload to the n8n webhook
+├── <span class="dir">assets/</span>
+│   ├── hero.mp4                  Compressed cinematic hero video (~1.7MB, from ~9.5MB raw)
+│   ├── hero-poster.jpg           Hero video poster frame
+│   ├── logo.png                  Full JYORAH logo lockup, cropped from the business card
+│   └── logo-monogram.png         JR monogram only — used in nav &amp; footer
+├── Jyorah.png                    Original design reference screenshot (not shipped to production)
+├── jyorah_business_card_FRONT_90x50_review.png   Source of the logo crop (not shipped)
+├── <span class="dim">node_modules/</span>           Puppeteer-core install (gitignored)
+└── <span class="dim">temporary screenshots/</span>  Auto-generated review screenshots (gitignored)
+    </div>
+    <div class="callout callout-warn">
+      <code>.env</code> holds live API keys and must never be committed. On Vercel, the same 7 variable names are set directly in the dashboard — no <code>.env</code> file exists on the server.
+    </div>
+  </section>
+
+  <!-- ===== 4. LOCAL DEV SETUP ===== -->
+  <section id="s4">
+    <div class="section-header"><div class="section-num">04</div><h2>Local Development Setup</h2></div>
+    <ol class="steps">
+      <li data-n="1"><div><strong>Clone the repository</strong><br><code>git clone https://github.com/aivarya/finorame.git</code></div></li>
+      <li data-n="2"><div><strong>Install dependencies</strong><br><code>npm install</code> — installs puppeteer-core (screenshots only)</div></li>
+      <li data-n="3"><div><strong>Create your <code>.env</code> file</strong><br><code>cp .env.example .env</code>, then fill in all 7 credentials (Section 5)</div></li>
+      <li data-n="4"><div><strong>Start the dev server</strong><br><code>node serve.mjs</code> — starts at <code>http://localhost:3000</code></div></li>
+      <li data-n="5"><div><strong>Open in browser</strong><br><code>http://localhost:3000</code> — never open <code>index.html</code> directly as a <code>file://</code> URL, the credential/proxy routes won't exist</div></li>
+      <li data-n="6"><div><strong>(Optional) Screenshot</strong><br><code>node screenshot.mjs http://localhost:3000 my-label</code> → <code>temporary screenshots/</code></div></li>
+    </ol>
+  </section>
+
+  <!-- ===== 5. ENV VARS ===== -->
+  <section id="s5">
+    <div class="section-header"><div class="section-num">05</div><h2>Environment Variables</h2></div>
+    <p>Same 7 variables as the previous build — in <code>.env</code> locally, in the Vercel dashboard for production.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Variable</th><th>Service</th><th>Where to Find / Format</th></tr></thead>
+        <tbody>
+          <tr><td><code>AIRTABLE_BASE_ID</code></td><td>Airtable</td><td><code>airtable.com/<strong>appXXXXXXXX</strong>/...</code> in the base URL</td></tr>
+          <tr><td><code>AIRTABLE_TABLE_NAME</code></td><td>Airtable</td><td>Default: <code>Consultations</code> — case-sensitive</td></tr>
+          <tr><td><code>AIRTABLE_API_TOKEN</code></td><td>Airtable</td><td>Personal Access Token, scope <code>data.records:write</code>, this base only</td></tr>
+          <tr><td><code>EMAILJS_SERVICE_ID</code></td><td>EmailJS</td><td>emailjs.com → Email Services</td></tr>
+          <tr><td><code>EMAILJS_TEMPLATE_ID</code></td><td>EmailJS</td><td>emailjs.com → Email Templates</td></tr>
+          <tr><td><code>EMAILJS_PUBLIC_KEY</code></td><td>EmailJS</td><td>emailjs.com → Account → General</td></tr>
+          <tr><td><code>N8N_WEBHOOK_URL</code></td><td>n8n</td><td><code>https://n8n.sreyx.com/webhook/jyorah-consultation</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Example .env file</h3>
+    <pre><code>AIRTABLE_BASE_ID=appXXXXXXXXXXXXXX
+AIRTABLE_TABLE_NAME=Consultations
+AIRTABLE_API_TOKEN=patXXXXXXXXXXXXXX.XXXXXXXX...
+
+EMAILJS_SERVICE_ID=service_XXXXXXX
+EMAILJS_TEMPLATE_ID=template_XXXXXXX
+EMAILJS_PUBLIC_KEY=XXXXXXXXXXXXXXXXX
+
+N8N_WEBHOOK_URL=https://n8n.sreyx.com/webhook/jyorah-consultation</code></pre>
+    <p>Real values live only in the local (gitignored) <code>.env</code> and in the Vercel dashboard — never in this document or in git history.</p>
+    <h3>Airtable Table Setup</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Field Name</th><th>Airtable Type</th></tr></thead>
+        <tbody>
+          <tr><td><code>Timestamp</code></td><td>Date (include time)</td></tr>
+          <tr><td><code>Full Name</code></td><td>Single line text</td></tr>
+          <tr><td><code>Email</code></td><td>Email</td></tr>
+          <tr><td><code>Mobile</code></td><td>Phone number</td></tr>
+          <tr><td><code>Service</code></td><td>Single select</td></tr>
+          <tr><td><code>Message</code></td><td>Long text</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>EmailJS Template Variables</h3>
+    <pre><code>{{fullName}}   {{email}}   {{mobile}}   {{service}}   {{message}}</code></pre>
+  </section>
+
+  <!-- ===== 6. HOW CREDENTIALS ARE LOADED ===== -->
+  <section id="s6">
+    <div class="section-header"><div class="section-num">06</div><h2>How Credentials Are Loaded</h2></div>
+    <p>This is the one part of the architecture that <strong>materially changed</strong> from the previous build, and it's worth understanding why.</p>
+    <div class="callout callout-warn">
+      <strong>Previous build:</strong> <code>/env-config.js</code> shipped the Airtable API token directly into <code>window._JYORAH</code>, visible to any visitor via DevTools → Network. The token was scoped to one base, which limited the blast radius, but it was still a live write-capable credential sitting in every page load.
+    </div>
+    <div class="callout callout-green">
+      <strong>This build:</strong> <code>/env-config.js</code> now serves <em>only</em> the EmailJS public key — which EmailJS explicitly designs to be exposed client-side (the account's real security boundary is the service/template configuration, not the public key). The Airtable token and the n8n webhook URL never leave the server; the client calls <code>/api/airtable</code> and <code>/api/n8n</code> instead, and those functions hold the real secrets in <code>process.env</code>.
+    </div>
+
+    <h3>Local Development (serve.mjs)</h3>
+    <ol class="steps">
+      <li data-n="1"><div><code>serve.mjs</code> reads <code>.env</code> from disk on startup</div></li>
+      <li data-n="2"><div><code>GET /env-config.js</code> → returns <code>window._JYORAH = { emailjsServiceId, emailjsTemplateId, emailjsPublicKey }</code> only</div></li>
+      <li data-n="3"><div><code>POST /api/airtable</code> → reads the request body, writes to Airtable using <code>AIRTABLE_API_TOKEN</code> from <code>.env</code>, returns the Airtable response</div></li>
+      <li data-n="4"><div><code>POST /api/n8n</code> → forwards the body to <code>N8N_WEBHOOK_URL</code>, returns n8n's response</div></li>
+    </ol>
+
+    <h3>Production (Vercel)</h3>
+    <ol class="steps">
+      <li data-n="1"><div><code>vercel.json</code> rewrites <code>/env-config.js</code> → <code>/api/env-config</code></div></li>
+      <li data-n="2"><div><code>api/env-config.js</code>, <code>api/airtable.js</code>, <code>api/n8n.js</code> each read <code>process.env</code> (set in the Vercel dashboard)</div></li>
+      <li data-n="3"><div>Same request/response contract as local — <code>index.html</code> and <code>script.js</code> don't know or care which environment they're in</div></li>
+    </ol>
+
+    <h3>Response from /env-config.js (production, redacted)</h3>
+    <pre><code>window._JYORAH = {
+  emailjsServiceId:  "service_XXXXXXX",
+  emailjsTemplateId: "template_XXXXXXX",
+  emailjsPublicKey:  "XXXXXXXXXXXXXXXXX"
+};</code></pre>
+    <p>No <code>airtableToken</code>, no <code>airtableBaseId</code>, no <code>n8nWebhookUrl</code> field exists in this object anymore.</p>
+  </section>
+
+  <!-- ===== 7. FORM & WHATSAPP ===== -->
+  <section id="s7">
+    <div class="section-header"><div class="section-num">07</div><h2>Consultation Form &amp; WhatsApp</h2></div>
+    <h3>Trigger Points</h3>
+    <ul style="list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;">
+      <li><span class="badge badge-gold">Navbar CTA</span></li>
+      <li><span class="badge badge-gold">Hero — Book a Free Consultation</span></li>
+      <li><span class="badge badge-gold">Any Service Card (pre-selects that service)</span></li>
+      <li><span class="badge badge-gold">Any Package Card (pre-fills a plan-interest message)</span></li>
+      <li><span class="badge badge-gold">CTA Banner — Book a Free Consultation</span></li>
+    </ul>
+    <h3>Form Fields</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Field</th><th>Type</th><th>Required</th></tr></thead>
+        <tbody>
+          <tr><td>Full Name</td><td><code>input[type=text]</code></td><td>Yes</td></tr>
+          <tr><td>Email Address</td><td><code>input[type=email]</code></td><td>Yes</td></tr>
+          <tr><td>Mobile — Country Code</td><td><code>select</code> (15 countries, defaults to 🇦🇪 +971)</td><td>Yes</td></tr>
+          <tr><td>Mobile — Number</td><td><code>input[type=tel]</code></td><td>Yes</td></tr>
+          <tr><td>Service Looking For</td><td><code>select</code> — Bookkeeping · Financial Reporting · VAT &amp; Corporate Tax · Payroll Support · Business Advisory</td><td>Yes</td></tr>
+          <tr><td>Brief Description</td><td><code>textarea</code></td><td>No</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Submission Flow</h3>
+    <div class="flow">User opens modal (optionally with pre-selected service / prefilled message)
+         │
+         ▼
+Fills form → clicks "Submit Request"
+         │
+         ▼
+submitConsult() fires → runs three operations in parallel
+         │
+         ├───────────────────────┬───────────────────────┐
+         ▼                       ▼                       ▼
+POST /api/airtable      emailjs.send()           POST /api/n8n
+(Vercel proxy —          (client-side,             (Vercel proxy)
+ writes lead using       internal alert to               │
+ server-side token)      jyothi@jyorah.com)               ▼
+         │                       │            n8n.sreyx.com webhook
+         │                       │                        │
+         │                       │           Respond 200 OK immediately
+         │                       │                        │
+         │                       │           AI Agent (GPT-4o-mini)
+         │                       │           → generates reply JSON
+         │                       │                        │
+         │                       │           Parse Email JSON node
+         │                       │           → builds branded HTML email
+         │                       │                        │
+         │                       │           SMTP Send → customer email
+         │                       │           (from jyothi@jyorah.com)
+         └───────────┬───────────┘
+                     ▼
+       All three wrapped in Promise.allSettled
+       (one failing does not block the others)
+                     │
+                     ▼
+              Success state shown
+              "Request Received"</div>
+    <h3>WhatsApp</h3>
+    <p>Number: <strong>+971 50 100 4286</strong> (confirmed against Jyothi Sreyas's business card — this differs from the previous deployment, which had a different number hardcoded from an older account).</p>
+    <ul style="padding-left:20px;font-family:Arial,sans-serif;font-size:0.85rem;color:#b8ac95;line-height:1.9;">
+      <li>Floating button, fixed bottom-right, all pages/scroll positions</li>
+      <li>"WhatsApp Us" button in the CTA banner</li>
+      <li>Clickable number in the footer contact list</li>
+      <li>All three point to <code>https://wa.me/971501004286</code></li>
+    </ul>
+    <h3>Modal Close Behaviour</h3>
+    <p>Unlike the previous build, this modal closes via the <strong>✕</strong> button, a click on the backdrop, <strong>or</strong> the Escape key — matching the more forgiving pattern users expect from a modern modal.</p>
+  </section>
+
+  <!-- ===== 8. AIRTABLE ===== -->
+  <section id="s8">
+    <div class="section-header"><div class="section-num">08</div><h2>Airtable Integration</h2></div>
+    <p>Each submission creates one record in the <code>Consultations</code> table of the <strong>Jyorah Leads</strong> base — same base as before. The write now happens inside <code>api/airtable.js</code>, not in the browser.</p>
+    <h3>Client → Server → Airtable</h3>
+    <pre><code>// Browser (script.js)
+POST /api/airtable
+{ "fullName", "email", "mobile", "service", "message" }
+
+// Server (api/airtable.js), using process.env — never sent to the client
+POST https://api.airtable.com/v0/{AIRTABLE_BASE_ID}/{AIRTABLE_TABLE_NAME}
+Authorization: Bearer {AIRTABLE_API_TOKEN}
+
+{
+  "fields": {
+    "Timestamp": "2026-07-10T16:05:24.077Z",
+    "Full Name": "...",
+    "Email": "...",
+    "Mobile": "...",
+    "Service": "...",
+    "Message": "..."
+  }
+}</code></pre>
+    <h3>Access Token Permissions</h3>
+    <ul style="padding-left:20px;font-family:Arial,sans-serif;font-size:0.85rem;color:#b8ac95;margin-bottom:14px;">
+      <li>Scope: <code>data.records:write</code></li>
+      <li>Base access: this base only</li>
+      <li>Never shipped to the browser — even a leaked build of this repo's compiled output can't expose it, since it only ever exists in <code>process.env</code></li>
+    </ul>
+    <h3>Accessing Leads</h3>
+    <p>Log into <a href="https://airtable.com" target="_blank">airtable.com</a> with the account that owns <strong>Jyorah Leads</strong>. Submissions appear in <code>Consultations</code> in real time.</p>
+  </section>
+
+  <!-- ===== 9. EMAILJS ===== -->
+  <section id="s9">
+    <div class="section-header"><div class="section-num">09</div><h2>EmailJS Integration</h2></div>
+    <p>Sends the <strong>internal alert</strong> to the Jyorah team on every submission — independent of Airtable and independent of n8n. Runs entirely client-side; no server involved.</p>
+    <h3>Library</h3>
+    <pre><code>&lt;script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"&gt;&lt;/script&gt;</code></pre>
+    <h3>How It Sends</h3>
+    <pre><code>emailjs.send(cfg.emailjsServiceId, cfg.emailjsTemplateId, {
+  fullName, email, mobile, service, message
+}, { publicKey: cfg.emailjsPublicKey });</code></pre>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Plan</th><th>Emails / Month</th><th>Note</th></tr></thead>
+        <tbody>
+          <tr><td>Free</td><td>200</td><td>Confirmed working — 4 successful sends logged during the July 2026 diagnostic (Section 13)</td></tr>
+          <tr><td>Personal (paid)</td><td>1,000+</td><td>Upgrade if lead volume grows near the free cap</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Manage templates at <a href="https://emailjs.com" target="_blank">emailjs.com</a> → Email Templates. Check <strong>Email History</strong> on the dashboard for a per-send success/failure log — this was the key screen used to confirm this integration was healthy during the incident in Section 13.</p>
+  </section>
+
+  <!-- ===== 10. N8N ===== -->
+  <section id="s10">
+    <div class="section-header"><div class="section-num">10</div><h2>n8n Auto-Reply</h2></div>
+    <span class="badge badge-green">Live</span>
+    <span class="badge badge-blue">n8n.sreyx.com</span>
+    <p style="margin-top:14px;">Self-hosted n8n instance. When a customer submits the consultation form, n8n sends them a personalised, AI-generated HTML reply within seconds — independent of the Airtable write and the internal EmailJS alert.</p>
+    <div class="callout">
+      <strong>The website does not depend on n8n.</strong> Leads still save to Airtable and the internal alert still sends via EmailJS even if n8n or OpenAI is down. n8n only owns the <em>customer-facing</em> auto-reply.
+    </div>
+    <h3>Workflow Details</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Detail</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>Workflow Name</td><td>Jyorah → Customer Auto Reply</td></tr>
+          <tr><td>Webhook URL</td><td><code>https://n8n.sreyx.com/webhook/jyorah-consultation</code></td></tr>
+          <tr><td>Vercel Proxy</td><td><code>POST /api/n8n</code></td></tr>
+          <tr><td>Sends From</td><td><code>jyothi@jyorah.com</code> via SMTP</td></tr>
+          <tr><td>AI Model</td><td>GPT-4o-mini via OpenAI ("OpenAi account" credential)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Workflow Node Chain</h3>
+    <div class="flow">Webhook (POST /webhook/jyorah-consultation)
+  │
+  ▼
+Respond to Webhook → 200 OK immediately
+  │
+  ▼
+AI Agent (GPT-4o-mini)
+  │  Input:  customer name, service selected, description
+  │  Output: JSON with subject, greeting, intro, body, closing
+  ▼
+Parse Email JSON (Code node)
+  │  Builds full branded HTML email
+  ▼
+Send Reply Email (SMTP)
+     Sends to: customer's email · From: jyothi@jyorah.com</div>
+    <h3>Managing the Workflow</h3>
+    <ol class="steps">
+      <li data-n="1"><div>Log in to <a href="https://n8n.sreyx.com" target="_blank">n8n.sreyx.com</a></div></li>
+      <li data-n="2"><div><strong>Workflows</strong> → open <strong>Jyorah → Customer Auto Reply</strong></div></li>
+      <li data-n="3"><div><strong>Executions</strong> tab → each production run should log here (see Section 13 for a case where nodes failed before completing)</div></li>
+      <li data-n="4"><div>SMTP: <strong>Credentials</strong> → SMTP account</div></li>
+      <li data-n="5"><div>AI prompt / template: open the <strong>AI Agent</strong> or <strong>Parse Email JSON</strong> nodes</div></li>
+    </ol>
+  </section>
+
+  <!-- ===== 11. BRAND ===== -->
+  <section id="s11">
+    <div class="section-header"><div class="section-num">11</div><h2>Brand &amp; Design System</h2></div>
+    <h3>Colour Palette</h3>
+    <div class="swatches">
+      <div class="swatch"><div class="swatch-box" style="background:#93101f;"></div><div><strong>#93101f</strong><br><small>Maroon (primary accent)</small></div></div>
+      <div class="swatch"><div class="swatch-box" style="background:#6e0c17;"></div><div><strong>#6e0c17</strong><br><small>Maroon Deep</small></div></div>
+      <div class="swatch"><div class="swatch-box" style="background:#b98a2e;"></div><div><strong>#b98a2e</strong><br><small>Gold</small></div></div>
+      <div class="swatch"><div class="swatch-box" style="background:#d9b976;"></div><div><strong>#d9b976</strong><br><small>Gold Soft</small></div></div>
+      <div class="swatch"><div class="swatch-box" style="background:#fbf6ee;border-color:rgba(147,16,31,0.3)"></div><div><strong>#fbf6ee</strong><br><small>Cream (background)</small></div></div>
+      <div class="swatch"><div class="swatch-box" style="background:#f3ead9;"></div><div><strong>#f3ead9</strong><br><small>Cream Deep (section bg)</small></div></div>
+      <div class="swatch"><div class="swatch-box" style="background:#1a1713;"></div><div><strong>#1a1713</strong><br><small>Ink (headings/text)</small></div></div>
+      <div class="swatch"><div class="swatch-box" style="background:#4a453f;"></div><div><strong>#4a453f</strong><br><small>Ink Soft (body text)</small></div></div>
+    </div>
+    <p>Colours were sampled directly from the Jyorah logo's red glyph (~<code>#9a0a16</code>) rather than invented — see <code>assets/logo.png</code>.</p>
+    <h3>Typography</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Role</th><th>Font</th><th>Weight(s)</th></tr></thead>
+        <tbody>
+          <tr><td>Section headings, hero, quotes</td><td>Playfair Display</td><td>500, 600, 700, italic</td></tr>
+          <tr><td>Body, labels, buttons, nav</td><td>Inter</td><td>400, 500, 600, 700</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Hero Media</h3>
+    <p>Generated with Higgsfield MCP (Seedance 2.0 + Cinema Studio 2.5), not a stock asset:</p>
+    <ul style="padding-left:20px;font-family:Arial,sans-serif;font-size:0.85rem;color:#b8ac95;line-height:1.9;margin-bottom:14px;">
+      <li>Hero image: elegant corner executive office overlooking the Dubai skyline and Burj Khalifa, daylight, warm wood + brass details</li>
+      <li>Hero video: slow natural camera push-in referencing that hero image for consistency, 8s, 1080p, no audio</li>
+      <li>Compressed with ffmpeg from ~9.5MB raw → ~1.7MB (H.264, CRF 23) for smooth playback on any connection</li>
+      <li>A scroll-driven parallax (video drifts + zooms, copy recedes and fades) replaces the plain autoplay loop</li>
+    </ul>
+    <h3>Icon System</h3>
+    <p>All service, "Why Jyorah", and package icons are hand-picked inline SVG line icons (consistent stroke width, monochrome maroon on a soft tinted circle/square) — replacing an earlier pass that used mismatched emoji glyphs.</p>
+    <h3>Key Design Rules</h3>
+    <ul style="padding-left:20px;font-family:Arial,sans-serif;font-size:0.85rem;color:#b8ac95;line-height:1.9;">
+      <li>No pure white cards on the cream background — surfaces use a subtle warm gradient + soft shadow so they don't punch through the page</li>
+      <li>No fabricated social proof — a placeholder client-logo strip was removed; nothing ships that wasn't verifiable</li>
+      <li>Hero card is a frosted-glass overlay (blurred, semi-transparent) so it reads as part of the video scene, not a pasted-on widget</li>
+      <li>Animate only <code>transform</code> and <code>opacity</code> for scroll effects</li>
+    </ul>
+    <h3>Services Offered (form dropdown)</h3>
+    <ul style="padding-left:20px;font-family:Arial,sans-serif;font-size:0.85rem;color:#b8ac95;line-height:1.9;">
+      <li>Bookkeeping</li>
+      <li>Financial Reporting</li>
+      <li>VAT &amp; Corporate Tax</li>
+      <li>Payroll Support</li>
+      <li>Business Advisory</li>
+    </ul>
+    <h3>Contact Details</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Channel</th><th>Details</th></tr></thead>
+        <tbody>
+          <tr><td>Website</td><td><a href="https://jyorah.com" target="_blank">jyorah.com</a></td></tr>
+          <tr><td>Email</td><td><a href="mailto:jyothi@jyorah.com">jyothi@jyorah.com</a></td></tr>
+          <tr><td>WhatsApp</td><td>+971 50 100 4286 · <a href="https://wa.me/971501004286" target="_blank">wa.me/971501004286</a></td></tr>
+          <tr><td>Location</td><td>Dubai, UAE</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== 12. GIT & VERCEL ===== -->
+  <section id="s12">
+    <div class="section-header"><div class="section-num">12</div><h2>Git &amp; Vercel Deployment</h2></div>
+    <p>The site deploys on <strong>Vercel</strong>, connected to <code>github.com/aivarya/finorame</code>. Every push to <code>main</code> triggers an automatic deployment.</p>
+    <h3>Branch Layout</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Branch</th><th>Contents</th></tr></thead>
+        <tbody>
+          <tr><td><code>main</code></td><td>This redesign (as of 2026-07-10) — force-pushed over the prior history</td></tr>
+          <tr><td><code>legacy-finora-main</code></td><td>Full prior history — the original "Finora Business Solutions" → "Jyorah" build, preserved before the force-push, in case anything needs to be recovered</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout callout-warn">
+      <code>main</code> was <strong>force-pushed</strong>, not merged — the old commit history is not an ancestor of the current <code>main</code>. Always pull from <code>legacy-finora-main</code>, never try to rebase <code>main</code> onto it.
+    </div>
+    <h3>How Vercel Serves the Site</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Request</th><th>Handler</th><th>What It Does</th></tr></thead>
+        <tbody>
+          <tr><td><code>GET /</code> and static files</td><td>Vercel static file serving</td><td>Serves <code>index.html</code>, <code>styles.css</code>, <code>script.js</code>, <code>assets/</code></td></tr>
+          <tr><td><code>GET /env-config.js</code></td><td><code>api/env-config.js</code> (rewrite)</td><td>Returns <code>window._JYORAH</code> with the EmailJS public key only</td></tr>
+          <tr><td><code>POST /api/airtable</code></td><td><code>api/airtable.js</code></td><td>Writes the lead to Airtable server-side</td></tr>
+          <tr><td><code>POST /api/n8n</code></td><td><code>api/n8n.js</code></td><td>Proxies the payload to the n8n webhook</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Setting Environment Variables on Vercel</h3>
+    <ol class="steps">
+      <li data-n="1"><div>vercel.com → open the project connected to <code>aivarya/finorame</code></div></li>
+      <li data-n="2"><div><strong>Settings → Environment Variables</strong></div></li>
+      <li data-n="3"><div>Add all 7 variables (Section 5), scope to <strong>Production</strong> (and Preview if needed)</div></li>
+      <li data-n="4"><div>Redeploy after any change — Vercel injects env vars at deploy time, not live</div></li>
+    </ol>
+    <h3>vercel.json</h3>
+    <pre><code>{
+  "rewrites": [
+    { "source": "/env-config.js", "destination": "/api/env-config" }
+  ]
+}</code></pre>
+    <h3>Key Accounts &amp; Access</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Service</th><th>URL</th><th>Details</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Vercel</strong></td><td><a href="https://vercel.com" target="_blank">vercel.com</a></td><td>Connected to github.com/aivarya/finorame · auto-deploys on push to main</td></tr>
+          <tr><td><strong>GitHub</strong></td><td><a href="https://github.com/aivarya/finorame" target="_blank">github.com/aivarya/finorame</a></td><td>Source of truth · account: aivarya</td></tr>
+          <tr><td><strong>Airtable</strong></td><td><a href="https://airtable.com" target="_blank">airtable.com</a></td><td>Base: Jyorah Leads · Table: Consultations</td></tr>
+          <tr><td><strong>EmailJS</strong></td><td><a href="https://emailjs.com" target="_blank">emailjs.com</a></td><td>200 emails/month free · check Email History for delivery status</td></tr>
+          <tr><td><strong>n8n</strong></td><td><a href="https://n8n.sreyx.com" target="_blank">n8n.sreyx.com</a></td><td>Workflow: Jyorah → Customer Auto Reply · SMTP account: jyothi@jyorah.com</td></tr>
+          <tr><td><strong>OpenAI</strong></td><td><a href="https://platform.openai.com" target="_blank">platform.openai.com</a></td><td>Powers the AI Agent node inside n8n — billing must stay current, see Section 13</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== 13. KNOWN INCIDENTS ===== -->
+  <section id="s13">
+    <div class="section-header"><div class="section-num">13</div><h2>Known Incidents</h2></div>
+    <span class="badge badge-red">Resolved</span>
+    <span class="badge badge-maroon">2026-07-10</span>
+    <h3 style="margin-top:18px;">Customer auto-reply silently broken — OpenAI quota exhausted</h3>
+    <p><strong>Symptom:</strong> The client reported the consultation form's emails "weren't working." The site itself, the Airtable write, and the internal EmailJS notification were all functioning normally — only the customer-facing auto-reply from n8n was missing.</p>
+    <h3>Diagnosis Path</h3>
+    <ol class="steps">
+      <li data-n="1"><div>Verified <code>/env-config.js</code>, <code>/api/airtable</code>, and <code>/api/n8n</code> all responded correctly with test payloads (each returned 200)</div></li>
+      <li data-n="2"><div>Ran a full live-browser form submission — EmailJS, Airtable, and the n8n webhook all fired successfully (200 OK / 200 "received")</div></li>
+      <li data-n="3"><div>Checked EmailJS's Email History dashboard — 4 successful "OK" sends of the internal alert, ruling that path out entirely</div></li>
+      <li data-n="4"><div>n8n's Executions tab showed nothing for the workflow, despite the webhook clearly responding — pointed at either a URL mismatch or a downstream node failure</div></li>
+      <li data-n="5"><div>Confirmed the webhook's Production URL matched the configured <code>N8N_WEBHOOK_URL</code> exactly — ruled out a mismatch</div></li>
+      <li data-n="6"><div>Opened the workflow canvas directly — <strong>Webhook</strong> and <strong>Respond to Webhook</strong> showed green success marks; <strong>AI Agent</strong> and <strong>OpenAI Chat Model</strong> showed red failure marks with the error: <em>"Insufficient quota detected."</em></div></li>
+    </ol>
+    <div class="callout callout-green">
+      <strong>Root cause:</strong> the OpenAI account backing n8n's "OpenAi account" credential had exhausted its API quota/billing. The workflow's <strong>Respond to Webhook</strong> node fires before the AI Agent runs, which is why the website always looked healthy (200 OK from n8n) even while the actual email generation was failing every time.
+    </div>
+    <p><strong>Fix:</strong> billing/usage limits were resolved on the OpenAI account. No code or configuration change was needed on the website or in the n8n workflow itself — the existing workflow resumed working immediately on the next form submission.</p>
+    <h3>Lesson for Next Time</h3>
+    <p>A webhook returning 200 OK only proves the <em>trigger</em> fired — it says nothing about whether the rest of the chain (AI Agent → Parse Email JSON → Send Reply Email) completed. When "the form works but no reply arrives," check the workflow canvas for red node markers before assuming it's an SMTP or DNS problem. Consider adding a lightweight fallback (a static template email sent if the AI Agent step errors) so a future OpenAI billing lapse doesn't silently drop every customer reply — not yet implemented as of this document.</p>
+  </section>
+
+  <!-- ===== 14. TROUBLESHOOTING ===== -->
+  <section id="s14">
+    <div class="section-header"><div class="section-num">14</div><h2>Troubleshooting Guide</h2></div>
+    <h3>Quick Access — All Dashboards</h3>
+    <div class="quick-links">
+      <div class="quick-link"><div class="quick-link-label">Auto-Reply Emails</div><a href="https://n8n.sreyx.com" target="_blank">n8n.sreyx.com</a></div>
+      <div class="quick-link"><div class="quick-link-label">Website / Functions</div><a href="https://vercel.com" target="_blank">vercel.com</a></div>
+      <div class="quick-link"><div class="quick-link-label">Lead Records</div><a href="https://airtable.com" target="_blank">airtable.com</a></div>
+      <div class="quick-link"><div class="quick-link-label">Internal Alerts</div><a href="https://emailjs.com" target="_blank">emailjs.com</a></div>
+      <div class="quick-link"><div class="quick-link-label">AI Billing</div><a href="https://platform.openai.com" target="_blank">platform.openai.com</a></div>
+      <div class="quick-link"><div class="quick-link-label">Source Code</div><a href="https://github.com/aivarya/finorame" target="_blank">github.com/aivarya/finorame</a></div>
+    </div>
+    <h3>Issue Lookup Table</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Symptom</th><th>Platform</th><th>Where Exactly</th><th>What to Look For / Fix</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Customer auto-reply not received</strong></td>
+            <td class="ts-platform">n8n</td>
+            <td>Workflow canvas — look for red node outlines, not just the Executions tab</td>
+            <td>Click the red node for its error. "Insufficient quota" = OpenAI billing (Section 13). Otherwise check SMTP credential via its Test button.</td>
+          </tr>
+          <tr>
+            <td><strong>n8n shows nothing in Executions despite a 200 response</strong></td>
+            <td class="ts-platform">n8n</td>
+            <td>Workflow Settings → execution-saving options</td>
+            <td>If saving is limited to failed executions only, a fully successful run won't appear — check the actual canvas node states or the recipient's inbox instead of relying on the Executions list alone.</td>
+          </tr>
+          <tr>
+            <td><strong>Lead not saved in Airtable</strong></td>
+            <td class="ts-platform">Vercel + Airtable</td>
+            <td>Vercel → project → Functions → <code>/api/airtable</code> → Logs</td>
+            <td>401 = invalid token. 422 = field name mismatch. 429 = rate limited. Verify <code>AIRTABLE_API_TOKEN</code> / <code>AIRTABLE_BASE_ID</code> in Vercel env vars.</td>
+          </tr>
+          <tr>
+            <td><strong>Internal notification not received</strong></td>
+            <td class="ts-platform">EmailJS</td>
+            <td>emailjs.com → Email History</td>
+            <td>Check per-send status directly rather than guessing — History shows OK/failed per submission. Also check the 200/month free-tier cap and spam folder.</td>
+          </tr>
+          <tr>
+            <td><strong>Website not loading / 500 error</strong></td>
+            <td class="ts-platform">Vercel</td>
+            <td>Deployments tab</td>
+            <td>Check the latest deployment is green; a red deployment means the site is serving the last good build.</td>
+          </tr>
+          <tr>
+            <td><strong>Form submits but nothing happens</strong></td>
+            <td class="ts-platform">Browser</td>
+            <td>F12 → Console + Network tabs</td>
+            <td>Check <code>/env-config.js</code> loaded successfully first — everything else depends on <code>window._JYORAH</code> being populated.</td>
+          </tr>
+          <tr>
+            <td><strong>/api/airtable or /api/n8n returns 503</strong></td>
+            <td class="ts-platform">Vercel</td>
+            <td>Settings → Environment Variables</td>
+            <td>503 from these two functions means the relevant env var (<code>AIRTABLE_API_TOKEN</code>/<code>AIRTABLE_BASE_ID</code> or <code>N8N_WEBHOOK_URL</code>) is missing — add it and redeploy.</td>
+          </tr>
+          <tr>
+            <td><strong>All outgoing emails landing in spam</strong></td>
+            <td class="ts-platform">DNS</td>
+            <td><a href="https://mxtoolbox.com" target="_blank">mxtoolbox.com</a> against jyorah.com</td>
+            <td>Missing SPF is the most common cause. Add SPF for your mail provider; DKIM/DMARC improve deliverability further.</td>
+          </tr>
+          <tr>
+            <td><strong>Environment variable change not taking effect</strong></td>
+            <td class="ts-platform">Vercel</td>
+            <td>Deployments tab</td>
+            <td>Vercel only applies env var changes on redeploy — click Redeploy, or push a new commit to <code>main</code>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>General Debugging Steps</h3>
+    <ol class="steps">
+      <li data-n="1"><div><strong>Identify which of the three integrations failed</strong> — Airtable, EmailJS, and n8n are fully independent; a failure in one doesn't imply a failure in the others.</div></li>
+      <li data-n="2"><div><strong>Prefer the workflow canvas over the Executions list</strong> in n8n — the canvas shows real-time red/green node state even when execution logging is limited.</div></li>
+      <li data-n="3"><div><strong>Check Vercel Function logs</strong> for the two proxy routes before assuming a client-side bug.</div></li>
+      <li data-n="4"><div><strong>Don't test against production carelessly</strong> — a diagnostic submission creates a real Airtable row and fires real emails. Label test messages clearly (e.g. "DIAGNOSTIC — safe to delete") so they're easy to clean up afterward.</div></li>
+    </ol>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ===== FOOTER ===== -->
+  <div class="doc-footer">
+    <div>Jyorah Finance &amp; Accounts · Project Handover v3.0 · July 2026</div>
+    <div>jyorah.com · <a href="https://github.com/aivarya/finorame" target="_blank">github.com/aivarya/finorame</a></div>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,6 +1,17 @@
+import { isAllowedOrigin, rateLimit, clientIp } from './_security.js';
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
+  }
+
+  if (!isAllowedOrigin(req)) {
+    console.warn('[Jyorah/airtable-proxy] Rejected request from disallowed origin:', req.headers.origin || req.headers.referer);
+    return res.status(403).json({ error: 'Forbidden' });
+  }
+
+  if (!rateLimit(`airtable:${clientIp(req)}`, { max: 8, windowMs: 5 * 60 * 1000 })) {
+    return res.status(429).json({ error: 'Too many requests, please try again shortly' });
   }
 
   const token = process.env.AIRTABLE_API_TOKEN;

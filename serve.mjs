@@ -54,6 +54,35 @@ function readBody(req) {
   });
 }
 
+// Mirrors api/_security.js so local dev behaves the same as production:
+// origin allowlist blocks cross-site abuse of these endpoints, and a simple
+// in-memory rate limit blocks a script hammering them directly.
+const ALLOWED_ORIGINS = ['https://jyorah.com', 'https://www.jyorah.com', 'http://localhost:3000'];
+
+function isAllowedOrigin(req) {
+  const origin = req.headers.origin;
+  if (origin) return ALLOWED_ORIGINS.includes(origin);
+  const referer = req.headers.referer;
+  if (referer) return ALLOWED_ORIGINS.some((o) => referer.startsWith(o));
+  return false;
+}
+
+const rateBuckets = new Map();
+
+function rateLimit(key, { max = 5, windowMs = 5 * 60 * 1000 } = {}) {
+  const now = Date.now();
+  const timestamps = (rateBuckets.get(key) || []).filter((t) => now - t < windowMs);
+  timestamps.push(now);
+  rateBuckets.set(key, timestamps);
+  return timestamps.length <= max;
+}
+
+function clientIp(req) {
+  const fwd = req.headers['x-forwarded-for'];
+  if (fwd) return fwd.split(',')[0].trim();
+  return req.socket?.remoteAddress || 'unknown';
+}
+
 const server = createServer(async (req, res) => {
   let urlPath = req.url.split('?')[0];
 
@@ -74,6 +103,16 @@ const server = createServer(async (req, res) => {
   // Local stand-in for the Vercel /api/airtable serverless function: writes
   // the consultation row server-side so the Airtable API token never reaches the client.
   if (urlPath === '/api/airtable' && req.method === 'POST') {
+    if (!isAllowedOrigin(req)) {
+      res.writeHead(403, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: 'Forbidden' }));
+      return;
+    }
+    if (!rateLimit(`airtable:${clientIp(req)}`, { max: 8, windowMs: 5 * 60 * 1000 })) {
+      res.writeHead(429, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: 'Too many requests, please try again shortly' }));
+      return;
+    }
     const token = env.AIRTABLE_API_TOKEN;
     const baseId = env.AIRTABLE_BASE_ID;
     const table = env.AIRTABLE_TABLE_NAME || 'Consultations';
@@ -117,6 +156,16 @@ const server = createServer(async (req, res) => {
   // Local stand-in for the Vercel /api/n8n serverless function: proxies the
   // consultation payload to the n8n webhook so the URL never reaches the client.
   if (urlPath === '/api/n8n' && req.method === 'POST') {
+    if (!isAllowedOrigin(req)) {
+      res.writeHead(403, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: 'Forbidden' }));
+      return;
+    }
+    if (!rateLimit(`n8n:${clientIp(req)}`, { max: 5, windowMs: 5 * 60 * 1000 })) {
+      res.writeHead(429, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: 'Too many requests, please try again shortly' }));
+      return;
+    }
     const webhookUrl = env.N8N_WEBHOOK_URL;
     if (!webhookUrl) {
       console.error('[Jyorah/n8n-proxy] N8N_WEBHOOK_URL is not set');
