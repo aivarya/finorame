@@ -35,9 +35,12 @@ if (heroEl && heroVideoWrap && heroInner) {
 }
 
 const navToggle = document.getElementById('navToggle');
-const navLinksWrap = document.querySelector('.nav-links');
+const navLinksWrap = document.getElementById('navLinks');
 navToggle?.addEventListener('click', () => {
-  navLinksWrap.style.display = navLinksWrap.style.display === 'flex' ? 'none' : 'flex';
+  navLinksWrap.classList.toggle('open');
+});
+navLinksWrap?.querySelectorAll('a').forEach((a) => {
+  a.addEventListener('click', () => navLinksWrap.classList.remove('open'));
 });
 
 const sections = document.querySelectorAll('section[id], header[id]');
